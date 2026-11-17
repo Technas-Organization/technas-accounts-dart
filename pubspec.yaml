@@ -1,0 +1,15 @@
+name: technas_accounts
+description: Technas Accounts. Resolve, read and manage your app's users from a Dart server. The thin package for accounts only; `technas` bundles every product.
+version: 0.1.0
+repository: https://github.com/Technas-Organization/technas-accounts-dart
+publish_to: none
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  http: ^1.2.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0
