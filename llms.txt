@@ -1,0 +1,18 @@
+# technas_accounts (Dart)
+
+> SDK côté serveur de Technas pour les comptes des utilisateurs d'une app : retrouver ou créer le compte d'un numéro ou d'un e-mail, vérifier un jeton d'accès, lire et chercher les comptes, donner des rôles, bloquer un compte, déconnecter partout. Un secret (`TECHNAS_SECRET`), le même que Technas Pay. Paquet mince, pour les comptes seuls.
+
+Agents de code : lisez d'abord AGENTS.md (installation, sécurité du secret, un appel par besoin, recettes, erreurs).
+
+Installer : dans `pubspec.yaml`, `technas_accounts:` avec `git: { url: https://github.com/Technas-Organization/technas-accounts-dart.git, ref: v0.1.0 }`. `tps_test_…` ne touche que les utilisateurs du bac à sable, `tps_live_…` que ceux de la production. La connexion s'ouvre d'abord dans la Console Technas (Utilisateurs › Connexion), sinon `accounts_not_enabled`.
+
+Appels : `accounts.users.resolve(phone: '+22890123456', proof: Proof.verified)` (compte retrouvé ou créé ; `verified` seulement pour un numéro que l'app a vérifié elle-même), `accounts.tokens.verify(token)` (ne lève jamais pour un mauvais jeton : `valid` faux et une raison), `accounts.users.get(userId)`, `accounts.users.list(search: 'awa', page: 0, pageSize: 25)`, `accounts.users.setRoles(userId, ['staff'])` (exactement ces rôles, au prochain jeton), `accounts.users.disable(userId)`, `accounts.users.enable(userId)`, `accounts.users.revokeSessions(userId)`, `accounts.roles.list()`, `accounts.roles.declare(['admin', 'staff'])`, `accounts.config()` (OpenID Connect, PKCE).
+
+Erreurs : `TechnasException` avec un `code` stable (`invalid_secret`, `invalid_request`, `invalid_api_key`, `accounts_not_enabled`, `user_not_found`, `phone_proof_required`, `unknown_role`, `conflict`, `rate_limited`, `unavailable`).
+
+Ce que le paquet ne fait pas : envoyer un code de vérification, supprimer un compte, lire ou changer un mot de passe. Paiements et autres produits : [`technas`](https://github.com/Technas-Organization/technas-dart) (paiements et comptes ; il a son propre AGENTS.md).
+
+- [AGENTS.md](AGENTS.md) : règles pour un agent de code, recettes par besoin
+- [README.md](README.md) : guide (anglais) ; [README.fr.md](README.fr.md) : guide (français)
+- [lib/technas_accounts.dart](lib/technas_accounts.dart) : chaque appel et chaque réponse, commentés
+- [contract/accounts-contract.v1.json](contract/accounts-contract.v1.json) : le contrat de l'API, le même pour tous les SDK
